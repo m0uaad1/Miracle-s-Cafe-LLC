@@ -1,67 +1,227 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAP Garland, LLC</title>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Miracle's Cafe LLC</title>
+  <meta name="description" content="Miracle's Cafe — whole-bean coffee (green & roasted) in Los Angeles. Cozy café, beans, and brew guidance."/>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f0f0f0;
-      color: #333;
+    :root{
+      --primary:#5A3825;   /* Brown */
+      --accent:#D4AF37;    /* Gold */
+      --white:#ffffff;
+      --muted:#6b6461;
+      --card:#ffffff;
+      --bg:#ffffff;
+      --dark:#2A1C15;
     }
-    header {
-      background-color: #003366;
-      color: white;
-      padding: 30px 20px;
-      text-align: center;
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:#0b0b0b;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    /* Header */
+    header{background:var(--primary); color:#fff; position:sticky; top:0; z-index:10; box-shadow:0 6px 18px rgba(0,0,0,.08)}
+    .topbar{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 24px}
+    .brand{font-weight:900; letter-spacing:.3px}
+    nav a{display:inline-block; padding:10px 14px; border-radius:12px; color:#ffeec0; font-weight:700}
+    nav a:hover{background:rgba(255,255,255,.12)}
+    .cta-btn{background:var(--accent); color:#1a120c; padding:10px 14px; border-radius:12px; font-weight:800}
+
+    /* Hero (animated card) */
+    .hero-wrap{background:linear-gradient(180deg,#ffffff,#fff8e6); padding:42px 24px}
+    .hero-card{
+      background:var(--card); border:1px solid rgba(0,0,0,.06); border-radius:22px;
+      box-shadow:0 30px 60px rgba(0,0,0,.12); padding:28px;
+      display:grid; grid-template-columns:1.15fr .85fr; gap:22px; overflow:hidden;
+      transform:translateY(24px); opacity:0; animation:cardIn .9s ease-out .15s forwards;
     }
-    section {
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-    h1, h2 {
-      color: #003366;
-    }
-    .contact {
-      background: #fff;
-      padding: 20px;
-      border-left: 5px solid #003366;
-      margin-top: 30px;
-    }
-    footer {
-      background-color: #003366;
-      color: white;
-      text-align: center;
-      padding: 15px;
-      margin-top: 50px;
+    @keyframes cardIn{to{transform:translateY(0);opacity:1}}
+    .hero-badge{display:inline-flex; align-items:center; gap:10px; background:var(--dark); color:#ffec9f; padding:6px 12px; border-radius:999px; font-size:.9rem; font-weight:800}
+    .hero-title{font-size:clamp(26px,4vw,42px); line-height:1.15; margin:14px 0 10px; font-weight:900; color:#0b0b0b}
+    .hero-title .grad{background:linear-gradient(90deg,var(--primary),var(--accent)); -webkit-background-clip:text; color:transparent}
+    .hero-sub{font-size:1.02rem; color:#3b332f}
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px}
+    .btn{border:2px solid var(--primary); color:#fff; background:var(--primary); padding:12px 18px; border-radius:14px; font-weight:800}
+    .btn:hover{transform:translateY(-1px); box-shadow:0 8px 16px rgba(0,0,0,.15)}
+    .btn.secondary{background:var(--accent); color:#1a120c; border-color:var(--accent)}
+    .hero-media{border-radius:18px; overflow:hidden; aspect-ratio:4/3; background:#fbf6ee;
+      display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:8px}
+    .hero-media img{object-fit:cover; width:100%; height:100%}
+
+    /* Sections */
+    section{padding:56px 24px}
+    section h2{font-size:clamp(22px,3vw,32px); margin:0 0 14px; font-weight:900}
+    .muted{color:var(--muted)}
+
+    /* Cards */
+    .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px}
+    .card{border:1px solid rgba(0,0,0,.06); border-radius:16px; padding:16px; background:#fff; box-shadow:0 8px 24px rgba(0,0,0,.06);
+      transform:translateY(14px); opacity:0}
+    .card.reveal{animation:reveal .7s ease-out forwards}
+    @keyframes reveal{to{transform:translateY(0); opacity:1}}
+
+    /* Gallery */
+    .gallery{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+    .gallery img{border-radius:14px; aspect-ratio:4/3; object-fit:cover}
+
+    /* Formula */
+    .formula{border-left:6px solid var(--accent); background:#fff7d9; padding:16px 18px; border-radius:12px}
+    .formula ol{margin:0; padding-left:18px}
+    .formula li{margin:8px 0}
+
+    /* Contact */
+    .contact-box{background:var(--primary); color:#fff; border-radius:18px; padding:20px; display:grid; gap:8px; border:1px solid rgba(0,0,0,.12)}
+    .contact-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:6px}
+    .contact-actions a{display:inline-block; background:var(--accent); color:#1a120c; padding:10px 14px; border-radius:12px; font-weight:800}
+
+    footer{background:#1f140f; color:#ffec9f; padding:18px; text-align:center; font-weight:700}
+
+    @media (max-width:820px){
+      .hero-card{grid-template-columns:1fr; padding:20px}
+      .gallery{grid-template-columns:1fr}
     }
   </style>
 </head>
 <body>
+
+  <!-- Header -->
   <header>
-    <h1>CAP Garland, LLC</h1>
-    <p>Private Investment Fund</p>
+    <div class="topbar container">
+      <div class="brand">Miracle's Cafe LLC</div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#formula">Our Formula</a>
+        <a href="#contact" class="cta-btn">Contact</a>
+      </nav>
+    </div>
   </header>
 
-  <section>
-    <h2>About Us</h2>
-    <p>CAP Garland, LLC is a Washington-based private investment fund focused on delivering value through diversified investment strategies.</p>
+  <!-- HERO -->
+  <div class="hero-wrap">
+    <div class="container">
+      <div class="hero-card">
+        <div>
+          <span class="hero-badge">Coffee Beans • Green & Roasted</span>
+          <h1 class="hero-title">Golden roast.<br/><span class="grad">Warm, crafted cups.</span></h1>
+          <p class="hero-sub">Whole-bean coffee for home and cafés—plus a cozy corner to sip. We share roast dates, flavor notes, and simple brew recipes.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#services">Explore Services</a>
+            <a class="btn secondary" href="#contact">Get in Touch</a>
+          </div>
+          <p class="muted" style="margin-top:10px;">WASHINGTON BLVD, 201 • LOS ANGELES, CA 90066 • +1 213 618 4006 • support@rctreeservi.click</p>
+        </div>
+        <div class="hero-media">
+          <img src="https://i.pinimg.com/474x/66/3c/10/663c10c25eede18ef626a704c306fe65.jpg" alt="Latte art cup">
+          <img src="https://avatars.mds.yandex.net/get-znatoki-cover/1220555/2a00000185ce8dd01036eafd60aaa7a43ef9/orig" alt="Cafe interior">
+          <img src="https://t4.ftcdn.net/jpg/00/48/20/77/360_F_48207773_GA3zvTODIInnjCwCERtz3U7GsYmC6KuC.jpg" alt="Coffee grinder & beans">
+          <img src="https://png.pngtree.com/background/20230405/original/pngtree-roasted-coffee-beans-and-ground-coffeecoffee-beans-and-ground-powder-on-picture-image_2312269.jpg" alt="Roasted beans close-up">
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <!-- About -->
+  <section id="about" class="container">
+    <h2>About Us</h2>
+    <p class="muted">
+      Miracle’s Cafe sources traceable coffee lots and roasts with balance and sweetness.
+      Whether you’re brewing at home or stocking a café, we’ll help you choose beans and dial-in a recipe you can repeat.
+    </p>
+    <div class="cards" style="margin-top:12px">
+      <article class="card reveal" style="animation-delay:.00s"><strong>Origins:</strong> Rotating single-origin and blend selections.</article>
+      <article class="card reveal" style="animation-delay:.08s"><strong>Freshness:</strong> Roast-date labels and sealed bags with valves.</article>
+      <article class="card reveal" style="animation-delay:.16s"><strong>Guidance:</strong> Simple brew ratios for espresso & filter.</article>
+      <article class="card reveal" style="animation-delay:.24s"><strong>Community:</strong> Cozy space with seasonal drinks.</article>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="container">
+    <h2>Services</h2>
+    <div class="cards">
+      <article class="card reveal" style="animation-delay:.00s">
+        <h3>Whole-Bean Coffee</h3>
+        <p>Green & roasted coffee with cupping notes and recommended profiles.</p>
+      </article>
+      <article class="card reveal" style="animation-delay:.08s">
+        <h3>Roast-to-Order</h3>
+        <p>Fresh batches on a schedule, packaged for retail or wholesale.</p>
+      </article>
+      <article class="card reveal" style="animation-delay:.16s">
+        <h3>Brew Help</h3>
+        <p>Dial-in support for espresso and pour-over: dose, yield, time, and water.</p>
+      </article>
+      <article class="card reveal" style="animation-delay:.24s">
+        <h3>Subscriptions</h3>
+        <p>Monthly beans with rotating origins and tasting cards.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="container">
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <img src="https://i.pinimg.com/474x/66/3c/10/663c10c25eede18ef626a704c306fe65.jpg" alt="Latte art">
+      <img src="https://avatars.mds.yandex.net/get-znatoki-cover/1220555/2a00000185ce8dd01036eafd60aaa7a43ef9/orig" alt="Cafe seating">
+      <img src="https://t4.ftcdn.net/jpg/00/48/20/77/360_F_48207773_GA3zvTODIInnjCwCERtz3U7GsYmC6KuC.jpg" alt="Grinder">
+      <img src="https://png.pngtree.com/background/20230405/original/pngtree-roasted-coffee-beans-and-ground-coffeecoffee-beans-and-ground-powder-on-picture-image_2312269.jpg" alt="Beans & grounds">
+    </div>
+  </section>
+
+  <!-- Our Formula (10 Key Points) — Coffee Beans -->
+  <section id="formula" class="container">
+    <h2>Our Formula (10 Key Points)</h2>
+    <div class="formula">
+      <ol>
+        <li><strong>Traceability:</strong> Origin info, harvest dates, and lot numbers.</li>
+        <li><strong>Moisture & Density:</strong> Shared specs to shape roast plans.</li>
+        <li><strong>Sample First:</strong> Cupping notes and brew scores before bulk buys.</li>
+        <li><strong>Profile Design:</strong> Recipes for espresso vs. filter goals.</li>
+        <li><strong>Packaging:</strong> Degassing valves & oxygen barriers for freshness.</li>
+        <li><strong>Resting:</strong> Guidance on peak windows post-roast.</li>
+        <li><strong>Water:</strong> Target minerals & filtration for flavor and equipment.</li>
+        <li><strong>Grind:</strong> Burr advice and calibration tips.</li>
+        <li><strong>Brew Ratios:</strong> Clear starting points for consistent cups.</li>
+        <li><strong>Feedback Loop:</strong> Adjust selections based on your menu.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="container">
     <h2>Contact</h2>
-    <div class="contact">
-      <p><strong>Address:</strong> 915 W 2nd Ave, Spokane, WA 99201</p>
-      <p><strong>Email:</strong> <a href="mailto:ryanberg@capgarland.shop">ryanberg@capgarland.shop</a></p>
-      <p><strong>Phone:</strong> (509) 822-3850</p>
+    <div class="contact-box">
+      <div><strong>Company:</strong> Miracle's Cafe LLC</div>
+      <div><strong>Domain:</strong> Coffee Beans (Green & Roasted)</div>
+      <div><strong>Address:</strong> WASHINGTON BLVD, 201, LOS ANGELES, CA 90066</div>
+      <div><strong>Phone:</strong> +1 213 618 4006</div>
+      <div><strong>Email:</strong> support@rctreeservi.click</div>
+      <div class="contact-actions">
+        <a href="mailto:support@rctreeservi.click?subject=Inquiry%20-%20Miracle's%20Cafe" target="_blank" rel="noopener">Email Us</a>
+        <a href="tel:+12136184006">Call Now</a>
+        <a href="https://wa.me/12136184006" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=WASHINGTON+BLVD,+201,+LOS+ANGELES,+CA+90066" target="_blank" rel="noopener">Open Map</a>
+      </div>
     </div>
   </section>
 
   <footer>
-    &copy; 2025 CAP Garland, LLC. All rights reserved.
+    © 2025 Miracle's Cafe LLC — All rights reserved
   </footer>
+
+  <script>
+    // Reveal-on-scroll for cards
+    const observer = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('reveal'); observer.unobserve(e.target); }
+      })
+    }, {threshold:.15});
+    document.querySelectorAll('.card').forEach(el=>observer.observe(el));
+  </script>
 </body>
 </html>
